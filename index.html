@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수락온 | 우리 동네의 따뜻한 커피 한 잔</title>
+  <meta name="description" content="수락산 자락의 아늑한 동네 카페 수락온. 정성껏 내린 커피와 매일 굽는 수제 디저트, 영업시간 및 오시는 길을 안내합니다." />
+
+  <!-- 따뜻한 느낌의 한글 웹 폰트 (오프라인 시 시스템 폰트로 자동 전환) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       수락온 (SURAK ON) 디자인 토큰 & 컬러 팔레트
+    ========================================================= */
+    :root {
+      --bg-base: #FFF9F0;
+      --bg-warm: #FBEAD8;
+      --bg-card: #FFFFFF;
+      --bg-badge: #FDE5CC;
+
+      --text-primary: #26160E;
+      --text-secondary: #5C4030;
+      --text-muted: #8B6955;
+
+      --accent: #D95D24;
+      --accent-dark: #B54414;
+      --accent-gold: #F2A93B;
+      --accent-soft: #F3B98A;
+
+      --sage: #2E7D4F;
+      --sage-bg: #E2F3E8;
+      --closed-text: #B83A26;
+      --closed-bg: #FBE3DE;
+
+      --border: #EBCFB3;
+      --shadow-sm: 0 6px 18px rgba(138, 66, 24, 0.08);
+      --shadow-md: 0 14px 34px rgba(138, 66, 24, 0.14);
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-full: 999px;
+
+      --font-serif: 'Gowun Batang', 'Batang', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+      --header-h: 68px;
+      --max-w: 1080px;
+    }
+
+    /* =========================================================
+       기본 리셋 & 타이포그래피
+    ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(242, 169, 59, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 90% 22%, rgba(217, 93, 36, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 60%, rgba(46, 125, 79, 0.07) 0%, transparent 45%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 72px 0;
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--bg-badge);
+      padding: 4px 13px;
+      border-radius: var(--radius-full);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto;
+      word-break: keep-all;
+    }
+
+    /* =========================================================
+       상단 고정 내비게이션
+    ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(255, 249, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(235, 207, 179, 0.85);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E56C2C 0%, #C74B16 100%);
+      box-shadow: 0 4px 10px rgba(217, 93, 36, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 4px;
+      position: relative;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      width: 100%;
+    }
+
+    /* =========================================================
+       히어로 배너 (Hero)
+    ========================================================= */
+    .hero {
+      padding: 52px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #FFF1DF 0%, #FDE0C2 100%);
+      border: 1px solid #F2BF8F;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 93, 36, 0.22);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .hero-title .highlight {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(transparent 66%, rgba(242, 169, 59, 0.48) 66%);
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 480px;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: var(--radius-full);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #E56A28 0%, #C74A15 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(217, 93, 36, 0.34);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #D15B1D 0%, #AD3D0E 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(217, 93, 36, 0.42);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: #FFF3E6;
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-naver {
+      border-color: #9BD6A8;
+      color: #1F7A36;
+      background: #F3FBF5;
+    }
+
+    .btn-naver:hover {
+      background: #E2F5E7;
+      border-color: #2E9E49;
+      color: #166029;
+    }
+
+    .btn-kakao {
+      border-color: #F0C95E;
+      color: #8A5D00;
+      background: #FFFBF0;
+    }
+
+    .btn-kakao:hover {
+      background: #FDF1CE;
+      border-color: #DCA114;
+      color: #6B4700;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-arch-frame {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(155deg, #FBD39A 0%, #EC9954 100%);
+      border-radius: 210px 210px 28px 28px;
+      padding: 18px 18px 22px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 40px rgba(217, 93, 36, 0.22);
+      position: relative;
+    }
+
+    .hero-arch-inner {
+      background: #FFFDF9;
+      border-radius: 192px 192px 20px 20px;
+      overflow: hidden;
+      border: 1px solid #F4D8B8;
+      padding: 28px 20px 20px;
+      text-align: center;
+    }
+
+    .hero-arch-caption {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.03em;
+    }
+
+    /* 은은한 커피 김 애니메이션 */
+    @keyframes steamRise {
+      0% { transform: translateY(4px); opacity: 0.25; }
+      50% { transform: translateY(-5px); opacity: 0.85; }
+      100% { transform: translateY(-10px); opacity: 0.2; }
+    }
+
+    .steam-line-1 { animation: steamRise 3.2s ease-in-out infinite; }
+    .steam-line-2 { animation: steamRise 3.2s ease-in-out 0.9s infinite; }
+    .steam-line-3 { animation: steamRise 3.2s ease-in-out 1.7s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .steam-line-1, .steam-line-2, .steam-line-3 { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* =========================================================
+       1. 가게 소개 (About)
+    ========================================================= */
+    .about-section {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-sm);
+      max-width: 820px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .about-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.14rem, 2.8vw, 1.38rem);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .about-body {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #FDE7D4;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .feature-icon.icon-amber {
+      background: #FEF0CE;
+      color: #C97A0C;
+    }
+
+    .feature-icon.icon-sage {
+      background: #DFF2E6;
+      color: #2E7D4F;
+    }
+
+    .feature-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .feature-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+
+    /* =========================================================
+       2. 대표 메뉴 3개 (Signature Menu)
+    ========================================================= */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-illustration {
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 18px;
+    }
+
+    .menu-illustration.tone-latte {
+      background: linear-gradient(145deg, #FDE2C4 0%, #F5B87E 100%);
+    }
+
+    .menu-illustration.tone-drip {
+      background: linear-gradient(145deg, #DDF0DD 0%, #A9D2B0 100%);
+    }
+
+    .menu-illustration.tone-pound {
+      background: linear-gradient(145deg, #FCE7B5 0%, #F5C062 100%);
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 13px;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 4px 10px rgba(38, 22, 14, 0.16);
+    }
+
+    .menu-badge.badge-sage {
+      background: var(--sage);
+    }
+
+    .menu-badge.badge-amber {
+      background: #C96A12;
+    }
+
+    .menu-body {
+      padding: 24px 22px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .menu-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .menu-eng {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .menu-temp {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-bg);
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+    }
+
+    .menu-name {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .menu-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex: 1;
+      word-break: keep-all;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .menu-price-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .menu-price {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .menu-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    /* =========================================================
+       3. 영업시간 (Opening Hours)
+    ========================================================= */
+    .hours-section {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hours-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #2E7D4F 0%, #23663F 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(46, 125, 79, 0.24);
+    }
+
+    .status-bar.is-closed {
+      background: linear-gradient(135deg, #C7462E 0%, #A6331F 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(199, 70, 46, 0.24);
+    }
+
+    .status-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #9EF5B8;
+      flex-shrink: 0;
+    }
+
+    .status-bar.is-closed .status-dot {
+      background: #FFD0C7;
+    }
+
+    .status-bar:not(.is-closed) .status-dot {
+      box-shadow: 0 0 0 4px rgba(158, 245, 184, 0.35);
+    }
+
+    .status-time {
+      font-size: 0.86rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .hours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hours-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #F0DFCC;
+      background: #FFFBF6;
+      font-size: 0.95rem;
+    }
+
+    .hours-row.is-today {
+      background: #FFF1DF;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hours-day {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .today-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FFFDF9;
+      background: var(--accent);
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    .hours-value {
+      color: var(--text-secondary);
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hours-row.is-closed-row .hours-value {
+      color: var(--closed-text);
+      font-weight: 500;
+    }
+
+    .hours-subinfo {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .hours-subinfo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* =========================================================
+       4. 오시는 길 (Location)
+    ========================================================= */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .map-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-svg-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F5EFE6;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-caption {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .info-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #FDE7D4;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .info-text {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      font-weight: 500;
+      word-break: keep-all;
+    }
+
+    .info-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .location-map-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 0.88rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================
+       푸터 (Footer)
+    ========================================================= */
+    .site-footer {
+      background: #28160E;
+      border-top: 4px solid var(--accent);
+      color: #F2E3D4;
+      padding: 48px 0 40px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #F7BC5C;
+      margin-bottom: 10px;
+    }
+
+    .footer-message {
+      font-size: 0.92rem;
+      color: #D2C1B0;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .footer-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(234, 223, 211, 0.35);
+      font-size: 0.84rem;
+      color: #FFFDF9;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      margin-bottom: 24px;
+    }
+
+    .footer-top-btn:hover {
+      background: rgba(255, 253, 249, 0.12);
+      border-color: rgba(234, 223, 211, 0.7);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: #A89483;
+    }
+
+    /* =========================================================
+       복사 완료 토스트 메시지
+    ========================================================= */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-primary);
+      color: #FFFDF9;
+      padding: 12px 22px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(54, 36, 25, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================
+       반응형 미디어 쿼리 (모바일 소형 / 태블릿 / 데스크톱)
+    ========================================================= */
+    @media (max-width: 520px) {
+      .hours-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .hours-value {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand {
+        font-size: 1.12rem;
+        gap: 7px;
+      }
+
+      .brand-icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      .nav-links {
+        gap: 11px;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+
+      section {
+        padding: 92px 0;
+      }
+
+      .nav-links {
+        gap: 28px;
+      }
+
+      .hero {
+        padding: 72px 0 88px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 48px;
+      }
+
+      .about-story-card {
+        padding: 44px 48px;
+      }
+
+      .about-features {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .hours-card {
+        padding: 40px 42px;
+      }
+
+      .hours-subinfo {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .location-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- =========================================================
+       상단 내비게이션
+  ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="수락온 홈으로 이동">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+            <line x1="6" y1="2" x2="6" y2="4" />
+            <line x1="10" y1="2" x2="10" y2="4" />
+            <line x1="14" y1="2" x2="14" y2="4" />
+          </svg>
+        </span>
+        수락온
+      </a>
+
+      <nav aria-label="주요 섹션 이동">
+        <ul class="nav-links">
+          <li><a href="#about">소개</a></li>
+          <li><a href="#menu">대표 메뉴</a></li>
+          <li><a href="#hours">영업시간</a></li>
+          <li><a href="#location">오시는 길</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         히어로 섹션 (첫 화면)
+    ========================================================= -->
+    <section class="hero" aria-label="카페 수락온 소개 배너">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            NEIGHBORHOOD CAFE · 수락온
+          </div>
+          <h1 class="hero-title">
+            오늘 하루에<br />
+            따뜻한 <span class="highlight">온기</span>를 더하는 곳
+          </h1>
+          <p class="hero-subtitle">
+            고소한 원두 향과 갓 구운 디저트가 기다리는 우리 동네 작은 쉼터,
+            <strong>수락온</strong>입니다. 바쁜 걸음을 잠시 멈추고 편안한 한 잔을 즐겨보세요.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">대표 메뉴 보기</a>
+            <a href="#location" class="btn btn-secondary">오시는 길 안내</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-arch-frame">
+            <div class="hero-arch-inner">
+              <!-- 따뜻한 커피잔과 창가 햇살 일러스트 (인라인 SVG) -->
+              <svg viewBox="0 0 300 280" width="100%" role="img" aria-label="따뜻한 김이 피어오르는 커피잔 일러스트">
+                <defs>
+                  <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FCECD7" />
+                    <stop offset="100%" stop-color="#FFFDF9" />
+                  </linearGradient>
+                  <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFFDF9" />
+                    <stop offset="100%" stop-color="#EFE4D6" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 창밖 햇살 원형 배경 -->
+                <circle cx="150" cy="118" r="96" fill="url(#sunGlow)" />
+                <circle cx="208" cy="64" r="28" fill="#F5AF45" opacity="0.88" />
+
+                <!-- 수락산 실루엣 (선명한 산빛) -->
+                <path d="M44 196 Q102 128 156 172 T258 196 Z" fill="#82B68E" opacity="0.6" />
+                <path d="M74 196 Q142 138 205 182 T266 196 Z" fill="#529468" opacity="0.58" />
+
+                <!-- 나무 테이블 -->
+                <rect x="28" y="194" width="244" height="58" rx="14" fill="#E3B382" />
+                <line x1="44" y1="208" x2="256" y2="208" stroke="#CE955F" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- 커피 김 -->
+                <path class="steam-line-1" d="M126 112 Q119 96 128 82 Q135 70 126 58" fill="none" stroke="#E57A35" stroke-width="3.2" stroke-linecap="round" />
+                <path class="steam-line-2" d="M150 106 Q143 88 152 72 Q159 58 150 44" fill="none" stroke="#D95D24" stroke-width="3.6" stroke-linecap="round" />
+                <path class="steam-line-3" d="M174 114 Q167 98 176 84 Q182 72 174 60" fill="none" stroke="#E57A35" stroke-width="3.2" stroke-linecap="round" />
+
+                <!-- 받침 접시 -->
+                <ellipse cx="150" cy="204" rx="68" ry="13" fill="#D9C5B0" />
+                <ellipse cx="150" cy="201" rx="62" ry="11" fill="#F8F1E7" stroke="#DFCBB5" stroke-width="1.5" />
+
+                <!-- 머그 손잡이 -->
+                <path d="M196 144 C222 144, 224 182, 194 184" fill="none" stroke="#DFCBB5" stroke-width="10" stroke-linecap="round" />
+                <path d="M196 144 C222 144, 224 182, 194 184" fill="none" stroke="#FAF4EC" stroke-width="6" stroke-linecap="round" />
+
+                <!-- 커피잔 본체 -->
+                <path d="M98 134 H202 V168 C202 194 180 202 150 202 C120 202 98 194 98 168 Z" fill="url(#cupGrad)" stroke="#D9C4AE" stroke-width="2" />
+
+                <!-- 잔 윗면 라떼 아트 -->
+                <ellipse cx="150" cy="134" rx="52" ry="12" fill="#8C5332" stroke="#D9C4AE" stroke-width="2" />
+                <ellipse cx="150" cy="134" rx="44" ry="8.5" fill="#B5754B" />
+                <path d="M150 138 C142 132 137 132 142 129 C146 127 150 131 150 131 C150 131 154 127 158 129 C163 132 158 132 150 138 Z" fill="#FFF8EE" />
+
+                <!-- 작은 원두 장식 -->
+                <g transform="translate(64, 222) rotate(-22)">
+                  <ellipse cx="0" cy="0" rx="9" ry="6" fill="#6A4531" />
+                  <path d="M-7 0 Q0 3 7 0" fill="none" stroke="#E8D5C0" stroke-width="1.3" />
+                </g>
+                <g transform="translate(232, 224) rotate(18)">
+                  <ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#7D533C" />
+                  <path d="M-6 0 Q0 -2.5 6 0" fill="none" stroke="#E8D5C0" stroke-width="1.3" />
+                </g>
+              </svg>
+              <p class="hero-arch-caption">Warm Coffee &amp; Cozy Moments · SURAK ON</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         1. 가게 소개 (About)
+         ※ 수정 포인트: 아래 소개 문구와 특징을 가게에 맞게 고쳐보세요.
+    ========================================================= -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">ABOUT SURAK ON</span>
+          <h2 class="section-title">잠시 쉬어가도 좋은 동네의 작은 사랑방</h2>
+          <p class="section-desc">
+            수락온(溫)은 산책길에 들러 인사 나누듯 편안하게 머물 수 있는 따뜻한 공간을 지향합니다.
+          </p>
+        </div>
+
+        <div class="about-story-card">
+          <p class="about-quote">
+            “좋은 커피 한 잔은 평범한 하루를 조금 더 다정하게 만들어 줍니다.”
+          </p>
+          <p class="about-body">
+            매일 아침 문을 열며 원두의 향을 확인하고, 오븐에서 갓 구운 디저트를 준비합니다.
+            혼자 조용히 책을 읽기에도, 반가운 이웃과 담소를 나누기에도 부담 없는 자리.
+            수락온에서 계절의 속도에 맞춘 여유로운 시간을 만나보세요.
+          </p>
+        </div>
+
+        <div class="about-features">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" />
+                <path d="M12 2v20" />
+              </svg>
+            </div>
+            <h3 class="feature-title">매일 신선한 하우스 블렌드</h3>
+            <p class="feature-desc">
+              고소한 견과류와 은은한 다크 초콜릿 향이 어우러져 누구나 편하게 즐길 수 있는 원두를 사용합니다.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c2.5 0 4.5 2 4.5 4.5V9h1.5A3 3 0 0 1 21 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3h1.5V7.5C7.5 5 9.5 3 12 3Z" />
+                <line x1="8" y1="15" x2="16" y2="15" />
+              </svg>
+            </div>
+            <h3 class="feature-title">아침마다 굽는 수제 디저트</h3>
+            <p class="feature-desc">
+              좋은 버터와 제철 재료를 아끼지 않고, 매일 아침 매장에서 직접 구워내어 따뜻할 때 내어드립니다.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-sage" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" /><path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" /><path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            </div>
+            <h3 class="feature-title">햇살이 머무는 아늑한 좌석</h3>
+            <p class="feature-desc">
+              따뜻한 우드 톤 인테리어와 잔잔한 음악, 넉넉한 콘센트 좌석으로 혼자 오셔도 편안합니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. 대표 메뉴 3개 (Signature Menu)
+         ※ 수정 포인트: 메뉴 이름, 설명, 가격을 실제 메뉴에 맞게 수정하세요.
+    ========================================================= -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">SIGNATURE MENU</span>
+          <h2 class="section-title">수락온의 대표 메뉴</h2>
+          <p class="section-desc">
+            처음 방문하시는 분들께 가장 먼저 추천해 드리는 세 가지 메뉴입니다.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <!-- 대표 메뉴 1 -->
+          <article class="menu-card">
+            <div class="menu-illustration tone-latte">
+              <span class="menu-badge">BEST</span>
+              <!-- 크림 라떼 일러스트 -->
+              <svg viewBox="0 0 180 150" width="160" height="134" role="img" aria-label="수락온 크림 라떼 일러스트">
+                <ellipse cx="90" cy="134" rx="44" ry="8" fill="#D5BFA8" />
+                <!-- 유리잔 본체 -->
+                <path d="M56 42 L64 128 C64 133 76 136 90 136 C104 136 116 133 116 128 L124 42 Z" fill="#FFFDF9" stroke="#C9B096" stroke-width="2" />
+                <!-- 우유층 -->
+                <path d="M62 84 L66 126 C67 130 78 132 90 132 C102 132 113 130 114 126 L118 84 Z" fill="#F4E3CE" />
+                <!-- 에스프레소층 -->
+                <path d="M59 62 L62 88 C72 93 108 93 118 88 L121 62 Z" fill="#9D603B" />
+                <!-- 수제 바닐라 크림 -->
+                <path d="M57 52 C57 42 72 38 90 38 C108 38 123 42 123 52 L121 64 C109 69 71 69 59 64 Z" fill="#FFF9F0" stroke="#E5D5C3" stroke-width="1.5" />
+                <!-- 바닐라빈 점들 -->
+                <circle cx="76" cy="50" r="1.4" fill="#6E4730" />
+                <circle cx="92" cy="46" r="1.4" fill="#6E4730" />
+                <circle cx="105" cy="52" r="1.4" fill="#6E4730" />
+                <circle cx="85" cy="56" r="1.2" fill="#6E4730" />
+                <!-- 시나몬/파우더 포인트 -->
+                <path d="M74 42 Q90 35 106 42" fill="none" stroke="#C58B5B" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="menu-body">
+              <div class="menu-meta">
+                <span class="menu-eng">Surak-on Cream Latte</span>
+                <span class="menu-temp">ICE ONLY</span>
+              </div>
+              <h3 class="menu-name">수락온 크림 라떼</h3>
+              <p class="menu-desc">
+                고소한 에스프레소 위에 매장에서 직접 휘핑한 부드러운 바닐라빈 생크림을 듬뿍 올린 시그니처 메뉴입니다. 빨대 없이 크림과 커피를 함께 드셔보세요.
+              </p>
+              <div class="menu-footer">
+                <span class="menu-price-label">대표 시그니처</span>
+                <span class="menu-price">5,800원</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 대표 메뉴 2 -->
+          <article class="menu-card">
+            <div class="menu-illustration tone-drip">
+              <span class="menu-badge badge-sage">SIGNATURE</span>
+              <!-- 핸드드립 일러스트 -->
+              <svg viewBox="0 0 180 150" width="160" height="134" role="img" aria-label="숲길 핸드드립 커피 일러스트">
+                <ellipse cx="90" cy="134" rx="46" ry="8" fill="#CEB9A3" />
+                <!-- 유리 서버 -->
+                <path d="M64 78 L54 124 C53 130 68 134 90 134 C112 134 127 130 126 124 L116 78 Z" fill="#FFFDF9" stroke="#C7AE94" stroke-width="2" />
+                <!-- 서버 손잡이 -->
+                <path d="M117 86 C134 86 134 118 121 120" fill="none" stroke="#C7AE94" stroke-width="4" stroke-linecap="round" />
+                <!-- 드립 커피 액체 -->
+                <path d="M59 102 L56 123 C56 128 70 131 90 131 C110 131 124 128 124 123 L121 102 Z" fill="#6F3E23" />
+                <ellipse cx="90" cy="102" rx="31" ry="4.5" fill="#8B5130" />
+                <!-- 떨어지는 커피 방울 -->
+                <circle cx="90" cy="88" r="2.6" fill="#6F3E23" />
+                <!-- 드리퍼 -->
+                <path d="M60 40 H120 L102 74 H78 Z" fill="#F8EFE4" stroke="#B86B3B" stroke-width="2" stroke-linejoin="round" />
+                <rect x="68" y="74" width="44" height="6" rx="3" fill="#B86B3B" />
+                <!-- 필터 & 원두 -->
+                <path d="M68 40 L74 28 H106 L112 40 Z" fill="#FFFDF9" stroke="#DECBB6" stroke-width="1.5" />
+                <path d="M74 44 Q90 50 106 44" fill="none" stroke="#C89B75" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div class="menu-body">
+              <div class="menu-meta">
+                <span class="menu-eng">Seasonal Hand Drip</span>
+                <span class="menu-temp">HOT / ICE</span>
+              </div>
+              <h3 class="menu-name">숲길 핸드드립 커피</h3>
+              <p class="menu-desc">
+                계절에 가장 잘 어울리는 싱글 오리진 원두를 엄선해 주문 즉시 핸드드립으로 정성껏 내려드립니다. 깔끔한 여운과 은은한 향미를 느껴보세요.
+              </p>
+              <div class="menu-footer">
+                <span class="menu-price-label">오늘의 원두 선택</span>
+                <span class="menu-price">5,500원</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 대표 메뉴 3 -->
+          <article class="menu-card">
+            <div class="menu-illustration tone-pound">
+              <span class="menu-badge badge-amber">HOMEMADE</span>
+              <!-- 시나몬 애플 파운드 일러스트 -->
+              <svg viewBox="0 0 180 150" width="160" height="134" role="img" aria-label="따뜻한 시나몬 애플 파운드 케이크 일러스트">
+                <!-- 접시 -->
+                <ellipse cx="90" cy="122" rx="64" ry="18" fill="#E4D2BE" />
+                <ellipse cx="90" cy="119" rx="58" ry="15" fill="#FFFDF9" stroke="#D9C3AC" stroke-width="1.8" />
+                <!-- 파운드케이크 옆면/본체 -->
+                <path d="M48 114 L52 72 C53 56 68 48 90 48 C112 48 127 56 128 72 L132 114 C132 119 113 122 90 122 C67 122 48 119 48 114 Z" fill="#E7B77D" stroke="#BA7D42" stroke-width="2" />
+                <!-- 구움 크러스트 윗면 -->
+                <path d="M52 72 C54 55 68 48 90 48 C112 48 126 55 128 72 C116 66 104 65 90 65 C76 65 64 66 52 72 Z" fill="#C4793B" />
+                <!-- 글레이즈 드리즐 -->
+                <path d="M62 58 Q74 74 82 64 Q90 80 100 66 Q110 76 118 59" fill="none" stroke="#FFF9F0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- 사과 토핑 조각 -->
+                <path d="M74 52 C78 40 94 40 98 52 Z" fill="#D46A4C" />
+                <path d="M88 53 C93 42 108 43 111 54 Z" fill="#E38B5B" />
+                <!-- 민트 잎 포인트 -->
+                <path d="M100 45 C106 36 116 37 115 46 C108 49 103 48 100 45 Z" fill="#6F8C68" />
+                <!-- 파운드 단면 촉촉한 결 -->
+                <circle cx="72" cy="92" r="2.2" fill="#C98D52" opacity="0.7" />
+                <circle cx="96" cy="98" r="2.5" fill="#C98D52" opacity="0.7" />
+                <circle cx="110" cy="88" r="2" fill="#C98D52" opacity="0.7" />
+              </svg>
+            </div>
+            <div class="menu-body">
+              <div class="menu-meta">
+                <span class="menu-eng">Cinnamon Apple Pound</span>
+                <span class="menu-temp">DAILY BAKE</span>
+              </div>
+              <h3 class="menu-name">시나몬 애플 파운드</h3>
+              <p class="menu-desc">
+                은은한 시나몬 향과 달콤하게 졸인 국내산 사과를 듬뿍 넣어 매일 아침 구워내는 촉촉한 수제 파운드케이크입니다. 아메리카노와 찰떡궁합이에요.
+              </p>
+              <div class="menu-footer">
+                <span class="menu-price-label">매일 아침 소량 생산</span>
+                <span class="menu-price">4,800원</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="menu-note">
+          * 모든 커피 메뉴는 디카페인 원두(+500원) 및 오트 밀크(+500원)로 변경하실 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. 영업시간 (Opening Hours)
+         ※ 수정 포인트: 영업시간이 다르면 아래 표와 하단 <script>의 시간을 수정하세요.
+    ========================================================= -->
+    <section id="hours" class="hours-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">OPENING HOURS</span>
+          <h2 class="section-title">영업시간 안내</h2>
+          <p class="section-desc">
+            여유롭게 들러 따뜻한 커피를 즐기실 수 있도록 매일 정성껏 문을 엽니다.
+          </p>
+        </div>
+
+        <div class="hours-card">
+          <!-- 현재 시간 기준 자동 상태 표시 (JS 연동) -->
+          <div id="openStatusBar" class="status-bar" role="status" aria-live="polite">
+            <div class="status-left">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="openStatusText">영업시간을 확인하고 있어요</span>
+            </div>
+            <span id="openStatusSub" class="status-time"></span>
+          </div>
+
+          <ul class="hours-list">
+            <li class="hours-row" data-days="2,3,4,5">
+              <span class="hours-day">화요일 ~ 금요일</span>
+              <span class="hours-value">09:00 – 21:00</span>
+            </li>
+            <li class="hours-row" data-days="6,0">
+              <span class="hours-day">토요일 · 일요일 (공휴일)</span>
+              <span class="hours-value">10:00 – 21:00</span>
+            </li>
+            <li class="hours-row is-closed-row" data-days="1">
+              <span class="hours-day">매주 월요일</span>
+              <span class="hours-value">정기 휴무</span>
+            </li>
+          </ul>
+
+          <div class="hours-subinfo">
+            <div class="hours-subinfo-item">
+              <span aria-hidden="true">☕</span>
+              <span><strong>라스트 오더:</strong> 마감 30분 전 (20:30)</span>
+            </div>
+            <div class="hours-subinfo-item">
+              <span aria-hidden="true">🌿</span>
+              <span><strong>텀블러 할인:</strong> 개인 컵 지참 시 500원 할인</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. 오시는 길 (Location)
+         ※ 수정 포인트: 주소, 도보 안내, 주차 정보, 전화번호를 실제 정보로 수정하세요.
+    ========================================================= -->
+    <section id="location">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">LOCATION</span>
+          <h2 class="section-title">오시는 길</h2>
+          <p class="section-desc">
+            수락산역 근처 조용한 골목 안쪽, 따뜻한 나무 간판이 반겨주는 곳에 있습니다.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <!-- 깔끔한 동네 약도 일러스트 (인라인 SVG) -->
+          <div class="map-card">
+            <div class="map-svg-wrap">
+              <svg viewBox="0 0 480 340" role="img" aria-label="수락산역 3번 출구에서 도보 5분 거리의 카페 수락온 약도">
+                <!-- 바탕 -->
+                <rect width="480" height="340" fill="#F4EDE2" />
+
+                <!-- 공원/숲 녹지 영역 -->
+                <path d="M320 0 H480 V120 Q415 110 380 86 T320 0 Z" fill="#BCE0B6" />
+                <text x="412" y="48" fill="#25663F" font-size="12" font-weight="700" text-anchor="middle" font-family="Noto Sans KR, sans-serif">수락산 산책로</text>
+
+                <rect x="26" y="218" width="108" height="86" rx="14" fill="#C7E6C1" />
+                <text x="80" y="266" fill="#25663F" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Noto Sans KR, sans-serif">작은 동네 공원</text>
+
+                <!-- 큰 도로 (동일로) -->
+                <path d="M0 170 H480" stroke="#FFFDF9" stroke-width="26" />
+                <path d="M0 170 H480" stroke="#E2D4C3" stroke-width="1.5" stroke-dasharray="6 6" />
+                <text x="385" y="174" fill="#8D7666" font-size="11" font-weight="600" font-family="Noto Sans KR, sans-serif">동일로 큰길</text>
+
+                <!-- 골목길 -->
+                <path d="M180 170 V42 H316" fill="none" stroke="#FFFDF9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M292 170 V340" fill="none" stroke="#FFFDF9" stroke-width="14" />
+
+                <!-- 도보 이동 경로 점선 -->
+                <path d="M98 156 H180 V88 H258" fill="none" stroke="#D95D24" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- 지하철역 표시 (7호선 수락산역) -->
+                <g transform="translate(92, 154)">
+                  <rect x="-66" y="-22" width="136" height="30" rx="15" fill="#2E7D4F" />
+                  <circle cx="-48" cy="-7" r="8.5" fill="#FFFFFF" />
+                  <text x="-48" y="-7" fill="#2E7D4F" font-size="10.5" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans KR, sans-serif">7</text>
+                  <text x="12" y="-7" fill="#FFFFFF" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans KR, sans-serif">수락산역 3번출구</text>
+                </g>
+
+                <!-- 도보 시간 말풍선 -->
+                <rect x="136" y="106" width="66" height="22" rx="11" fill="#FFF4E6" stroke="#EEAA75" />
+                <text x="169" y="121" fill="#B54414" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Noto Sans KR, sans-serif">도보 5분</text>
+
+                <!-- 주변 건물 블록 -->
+                <rect x="206" y="198" width="62" height="44" rx="8" fill="#EBD7C3" />
+                <rect x="322" y="200" width="90" height="52" rx="8" fill="#EBD7C3" />
+                <text x="367" y="230" fill="#7D5E4B" font-size="10.5" font-weight="600" text-anchor="middle" font-family="Noto Sans KR, sans-serif">공영주차장</text>
+
+                <!-- 카페 수락온 위치 핀 -->
+                <g transform="translate(274, 88)">
+                  <circle cx="0" cy="0" r="28" fill="#D95D24" opacity="0.22" />
+                  <path d="M0 -34 C-13 -34 -22 -24 -22 -12 C-22 3 0 18 0 18 C0 18 22 3 22 -12 C22 -24 13 -34 0 -34 Z" fill="#D95D24" stroke="#FFFFFF" stroke-width="2.5" />
+                  <circle cx="0" cy="-13" r="6.5" fill="#FFFFFF" />
+                  <rect x="-46" y="24" width="92" height="26" rx="13" fill="#26160E" />
+                  <text x="0" y="41" fill="#F7BC5C" font-size="12" font-weight="700" text-anchor="middle" font-family="Gowun Batang, serif">카페 수락온</text>
+                </g>
+              </svg>
+            </div>
+            <p class="map-caption">수락산역 3번 출구에서 큰길을 따라 직진 후, 첫 번째 골목 안쪽 1층입니다.</p>
+          </div>
+
+          <!-- 상세 주소 & 편의 버튼 -->
+          <div class="info-card">
+            <ul class="info-list">
+              <li class="info-item">
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="info-label">주소</div>
+                  <!-- ※ 수정 포인트: 아래 data-address와 텍스트를 실제 주소로 변경하세요 -->
+                  <div id="cafeAddress" class="info-text">서울특별시 노원구 동일로 242길 18, 1층 수락온</div>
+                  <div class="info-sub">나무 간판과 따뜻한 조명이 보이는 1층 매장입니다.</div>
+                </div>
+              </li>
+
+              <li class="info-item">
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="3" width="16" height="16" rx="2" />
+                    <path d="M4 11h16" />
+                    <path d="M12 3v8" />
+                    <path d="m8 19-2 3" /><path d="m18 22-2-3" />
+                    <circle cx="8" cy="15" r="1" /><circle cx="16" cy="15" r="1" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="info-label">대중교통</div>
+                  <div class="info-text">7호선 수락산역 3번 출구 도보 5분</div>
+                  <div class="info-sub">버스 이용 시 ‘수락산역’ 정류장 하차 후 도보 4분</div>
+                </div>
+              </li>
+
+              <li class="info-item">
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+                    <circle cx="7" cy="17" r="2" />
+                    <circle cx="17" cy="17" r="2" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="info-label">주차 안내</div>
+                  <div class="info-text">매장 앞 2대 주차 가능</div>
+                  <div class="info-sub">만차 시 도보 2분 거리 인근 공영주차장을 이용해 주세요.</div>
+                </div>
+              </li>
+
+              <li class="info-item">
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="info-label">전화 문의</div>
+                  <div class="info-text">
+                    <a href="tel:02-1234-5678" style="text-decoration: underline; text-underline-offset: 4px;">02-1234-5678</a>
+                  </div>
+                  <div class="info-sub">포장 예약 및 단체 주문 문의 환영합니다.</div>
+                </div>
+              </li>
+            </ul>
+
+            <div class="location-actions">
+              <button type="button" id="copyAddressBtn" class="btn btn-primary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                주소 복사하기
+              </button>
+
+              <div class="location-map-links">
+                <a
+                  href="https://map.naver.com/p/search/%EC%88%98%EB%9D%BD%EC%82%B0%EC%97%AD"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-naver btn-sm"
+                >
+                  네이버 지도
+                </a>
+                <a
+                  href="https://map.kakao.com/?q=%EC%88%98%EB%9D%BD%EC%82%B0%EC%97%AD"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-kakao btn-sm"
+                >
+                  카카오맵
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       푸터 (Footer)
+  ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">수락온 · SURAK ON</div>
+      <p class="footer-message">오늘도 당신의 하루가 커피 한 잔만큼 따뜻하길 바랍니다.</p>
+      <a href="#top" class="footer-top-btn">맨 위로 올라가기 ↑</a>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> 카페 수락온. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 주소 복사 완료 토스트 -->
+  <div id="toast" class="toast" role="status" aria-live="polite">주소가 복사되었어요!</div>
+
+  <script>
+    (function () {
+      /* -------------------------------------------------------
+         1. 현재 시간 기준 실시간 영업 상태 표시 & 오늘 요일 강조
+         ※ 영업시간 변경 시 아래 schedule 객체를 함께 수정하세요.
+      ------------------------------------------------------- */
+      const schedule = {
+        0: { open: 10 * 60, close: 21 * 60, label: '10:00 – 21:00' }, // 일
+        1: null,                                                      // 월 (정기휴무)
+        2: { open: 9 * 60,  close: 21 * 60, label: '09:00 – 21:00' }, // 화
+        3: { open: 9 * 60,  close: 21 * 60, label: '09:00 – 21:00' }, // 수
+        4: { open: 9 * 60,  close: 21 * 60, label: '09:00 – 21:00' }, // 목
+        5: { open: 9 * 60,  close: 21 * 60, label: '09:00 – 21:00' }, // 금
+        6: { open: 10 * 60, close: 21 * 60, label: '10:00 – 21:00' }  // 토
+      };
+
+      const now = new Date();
+      const day = now.getDay();
+      const minutesNow = now.getHours() * 60 + now.getMinutes();
+      const todaySchedule = schedule[day];
+
+      const statusBar = document.getElementById('openStatusBar');
+      const statusText = document.getElementById('openStatusText');
+      const statusSub = document.getElementById('openStatusSub');
+
+      if (!todaySchedule) {
+        statusBar.classList.add('is-closed');
+        statusText.textContent = '오늘은 정기 휴무일이에요';
+        statusSub.textContent = '화요일 09:00에 다시 만나요';
+      } else if (minutesNow >= todaySchedule.open && minutesNow < todaySchedule.close) {
+        statusBar.classList.remove('is-closed');
+        statusText.textContent = '지금 영업 중이에요';
+        statusSub.textContent = '오늘 ' + todaySchedule.label;
+      } else {
+        statusBar.classList.add('is-closed');
+        statusText.textContent = '현재 영업 종료 시간이에요';
+        statusSub.textContent = '영업시간 ' + todaySchedule.label;
+      }
+
+      // 오늘 해당하는 영업시간 행 강조
+      document.querySelectorAll('.hours-row[data-days]').forEach(function (row) {
+        const days = row.getAttribute('data-days').split(',').map(Number);
+        if (days.includes(day)) {
+          row.classList.add('is-today');
+          const dayEl = row.querySelector('.hours-day');
+          if (dayEl) {
+            const pill = document.createElement('span');
+            pill.className = 'today-pill';
+            pill.textContent = '오늘';
+            dayEl.appendChild(pill);
+          }
+        }
+      });
+
+      /* -------------------------------------------------------
+         2. 주소 복사하기 버튼 & 토스트 알림
+      ------------------------------------------------------- */
+      const copyBtn = document.getElementById('copyAddressBtn');
+      const addressEl = document.getElementById('cafeAddress');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2200);
+      }
+
+      if (copyBtn && addressEl) {
+        copyBtn.addEventListener('click', function () {
+          const text = addressEl.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+              .then(function () { showToast('주소가 복사되었어요!'); })
+              .catch(function () { fallbackCopy(text); });
+          } else {
+            fallbackCopy(text);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('주소가 복사되었어요!');
+        } catch (err) {
+          showToast('주소를 길게 눌러 복사해 주세요.');
+        }
+        document.body.removeChild(temp);
+      }
+
+      /* -------------------------------------------------------
+         3. 푸터 연도 자동 갱신
+      ------------------------------------------------------- */
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(now.getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
